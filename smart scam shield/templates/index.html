@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartScam Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="shield">🛡️</div>
+
+        <h1>SmartScam Shield</h1>
+
+        <p>Cyber Security Scam Detection System</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>🔍 Check for Scam</h2>
+
+        <p class="description">
+            Enter a mobile number, message or URL to analyze.
+        </p>
+
+
+        <form method="POST">
+
+            <!-- Mobile Number -->
+
+            <label>📱 Mobile Number</label>
+
+            <input
+                type="text"
+                name="mobile"
+                placeholder="+91 9876543210"
+                value="{{ mobile }}"
+            >
+
+
+            <!-- Message -->
+
+            <label>💬 Message</label>
+
+            <textarea
+                name="message"
+                placeholder="Enter suspicious SMS or message here..."
+            >{{ message }}</textarea>
+
+
+            <!-- URL -->
+
+            <label>🔗 URL / Link</label>
+
+            <input
+                type="text"
+                name="url"
+                placeholder="https://example.com"
+                value="{{ url }}"
+            >
+
+
+            <button type="submit">
+                🔎 Detect Scam
+            </button>
+
+        </form>
+
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>Detection Result</h2>
+
+
+            <div class="result-box">
+
+                {% if result == "SCAM" %}
+
+                    <h3 class="scam">
+                        🚨 SCAM
+                    </h3>
+
+                {% elif result == "SUSPICIOUS" %}
+
+                    <h3 class="suspicious">
+                        ⚠️ SUSPICIOUS
+                    </h3>
+
+                {% else %}
+
+                    <h3 class="safe">
+                        ✅ SAFE
+                    </h3>
+
+                {% endif %}
+
+
+                <p>
+                    Risk Score:
+                    <strong>{{ score }}%</strong>
+                </p>
+
+            </div>
+
+
+            {% if reasons %}
+
+            <div class="reasons">
+
+                <h3>⚠️ Detection Reasons</h3>
+
+                <ul>
+
+                    {% for reason in reasons %}
+
+                    <li>
+                        {{ reason }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="footer">
+
+        <p>
+            🔐 SmartScam Shield | Cyber Security Project
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+
